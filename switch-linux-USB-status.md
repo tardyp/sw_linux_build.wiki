@@ -67,7 +67,21 @@ usb/phy/phy-tegra-usb.c:        { .compatible = "nvidia,tegra30-usb-phy", .data 
 But this driver harcodes registers that are different from what is in the spec, and the tegra_freq_table do not contain the mapping for 38400000 main cristal (aka OSC or pll_ref).
 
 uboot contains those mapping, which are coherent with what is described in the spec.
+```
+// <uboot>/drivers/usb/host/ehci-tegra.c
 
+/* NOTE: 13/26MHz settings are N/A for T210, so dupe 12MHz settings for now */
+static const unsigned T210_usb_pll[CLOCK_OSC_FREQ_COUNT][PARAM_COUNT] = {
+        /* DivN, DivM, DivP, KCP,   KVCO,  Delays              Debounce, Bias */
+        { 0x028, 0x01, 0x01, 0x0,   0,  0x02, 0x2F, 0x08, 0x76,  32500,  5 },
+        { 0x019, 0x01, 0x01, 0x0,   0,  0x03, 0x4B, 0x0C, 0xBB,  48000,  8 },
+        { 0x028, 0x01, 0x01, 0x0,   0,  0x02, 0x2F, 0x08, 0x76,  30000,  5 },
+        { 0x028, 0x01, 0x01, 0x0,   0,  0x02, 0x2F, 0x08, 0x76,  65000,  5 },
+        { 0x019, 0x02, 0x01, 0x0,   0,  0x05, 0x96, 0x18, 0x177, 96000, 15 },
+        { 0x028, 0x04, 0x01, 0x0,   0,  0x04, 0x66, 0x09, 0xFE, 120000, 20 }
+};
+```
+which maps in linux to:
 ```
 	{
 		.freq = 38400000,
@@ -78,3 +92,10 @@ uboot contains those mapping, which are coherent with what is described in the s
 		.debounce = 0x17700,
 	},
 ```
+the DivN, DivM, DivP table is in linux in clk-tegra210.c:
+```
+static struct tegra_clk_pll_freq_table pll_u_freq_table[] = {
+	{ 38400000, 480000000, 25, 2, 0, 0 },
+}
+```
+note that the p values are different in uboot and in linux.
