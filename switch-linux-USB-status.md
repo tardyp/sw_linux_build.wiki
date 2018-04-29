@@ -1,7 +1,8 @@
 ## This contains some information about USB on the switch linux
 
 Tegra manual contains all info on how usb works on TegraX1:
-http://developer.download.nvidia.com/assets/embedded/secure/jetson/TX1/docs/Tegra_X1_TRM_DP07225001_v1.2p.pdf (behind nvidia developer program wall)
+https://developer.nvidia.com/embedded/downloads#?search=TRM
+(behind nvidia developer program wall)
 
 ![image](https://user-images.githubusercontent.com/109859/39405143-c8ccbdf0-4b9f-11e8-8b6d-52cb40a28410.png)
 
