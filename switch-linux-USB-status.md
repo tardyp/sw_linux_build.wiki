@@ -22,6 +22,26 @@ Linux supports only the xusb driver via xhci-tegra.c pinctrl-tegra-xusb.c pinctr
 
 device tree for xusb is: usb@70090000
 
+xhci-tegra is developed by chromos guys. It does not support device mode as per initial commit:
+
+https://github.com/abrestic/linux/commit/a483045bec842de7a2e8fecf7c0474074447aa31
+
+```
+Add support for the on-chip xHCI host controller present on Tegra SoCs.
+The controller requires external firmware which must be loaded before
+using the controller.  This driver loads the firmware, starts the
+controller, and is able to service host-specific messages sent by
+the controller's firmware.
+
+The controller also supports USB device mode as well as powergating
+of the SuperSpeed and host-controller logic when not in use, but
+support for these is not yet implemented.
+```
+There are some evidence the otg is supported in nvidia BSP aka L4T in https://devtalk.nvidia.com/default/topic/933330/jetson-tx1/jetson-tx1-usb3-0-otg
+
+Enabling this will probably require porting the 'xotg' driver from L4T.
+
+
 ### ehci
 
 device tree for ehci is: usb@7d000000
